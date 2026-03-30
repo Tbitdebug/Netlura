@@ -1,0 +1,266 @@
+/* Estilos inspirados na Netflix */
+
+/* Variáveis de tema */
+:root {
+    --bg-primary: #000000;
+    --bg-secondary: #1a1a1a;
+    --text-primary: #ffffff;
+    --text-secondary: #b3b3b3;
+    --border-color: #2F2F2F;
+    --shadow: rgba(0, 0, 0, 0.5);
+}
+
+html[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f5f5;
+    --text-primary: #000000;
+    --text-secondary: #666666;
+    --border-color: #e0e0e0;
+    --shadow: rgba(0, 0, 0, 0.15);
+}
+
+/* Seletor universal - aplica a todos os elementos */
+* {
+    margin: 0; /* Remove a margem padrão dos elementos */
+    padding: 0; /* Remove o preenchimento padrão dos elementos */
+    box-sizing: border-box; /* Inclui padding e border no tamanho total (width/height) */
+}
+
+/* Estilo do corpo da página */
+body {
+    background-color: var(--bg-primary); /* Cor de fundo usando variável */
+    color: var(--text-primary); /* Cor do texto usando variável */
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* Fonte limpa e profissional */
+    height: 100vh; /* Ocupa 100% da altura da janela (viewport) */
+    display: flex; /* Ativa flexbox para layout responsivo */
+    flex-direction: column; /* Alinha itens em coluna (vertical) */
+    justify-content: center; /* Centraliza itens no eixo vertical */
+    align-items: center; /* Centraliza itens no eixo horizontal */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transição suave entre temas */
+}
+
+/* Cabeçalho da página */
+header {
+    text-align: center; /* Centraliza o conteúdo do header */
+    margin-bottom: 50px; /* Espaçamento abaixo do header */
+}
+
+/* Título principal */
+h1 {
+    font-size: 3rem; /* Tamanho do texto (3 vezes o tamanho base) */
+    font-weight: 400; /* Peso da fonte (400 = normal, não bold) */
+    letter-spacing: -0.05em; /* Reduz espaço entre letras (efeito condensado) */
+}
+
+/* Conteúdo principal da página */
+main {
+    width: 100%; /* Ocupa 100% da largura disponível */
+    max-width: 1200px; /* Limita a largura máxima (responsividade em telas grandes) */
+    padding: 0 20px; /* Espaçamento interno horizontal (margens laterais) */
+}
+
+/* Container dos perfis */
+.profiles {
+    display: flex; /* Ativa flexbox para layout */
+    justify-content: center; /* Centraliza itens horizontalmente */
+    gap: 30px; /* Espaço entre os perfis */
+    flex-wrap: wrap; /* Quebra itens para próxima linha em telas pequenas */
+}
+
+/* Cada perfil individual */
+.profile {
+    text-decoration: none; /* Remove sublinhado do link */
+    color: inherit; /* Herda a cor do elemento pai (branco) */
+    transition: transform 0.3s ease; /* Anima transformações em 0.3 segundos */
+    display: block; /* Faz o link ocupar bloco inteiro (não apenas o texto) */
+}
+
+/* Efeito ao passar o mouse no perfil */
+.profile:hover {
+    transform: scale(1.1); /* Aumenta o tamanho em 10% ao passar o mouse */
+}
+
+/* Container da imagem e legenda */
+figure {
+    text-align: center; /* Centraliza a imagem e texto */
+}
+
+/* Imagens dos perfis */
+img {
+    width: 150px; /* Largura fixa da imagem */
+    height: 150px; /* Altura fixa da imagem */
+    object-fit: cover; /* Recorta a imagem para caber no quadrado sem distorção */
+    border-radius: 8px; /* Cantos arredondados (8 pixels) */
+    box-shadow: 0 4px 8px var(--shadow); /* Sombra suave abaixo da imagem */
+    transition: border 0.3s ease; /* Transição suave da borda */
+}
+
+/* Efeito ao passar o mouse na imagem */
+img:hover {
+    border: 3px solid var(--border-color); /* Adiciona borda usando variável */
+}
+
+/* Legenda abaixo da imagem */
+figcaption {
+    margin-top: 10px; /* Espaço acima do texto */
+    font-size: 1.2rem; /* Tamanho da fonte 20% maior que o padrão */
+    font-weight: 300; /* Peso leve da fonte (mais fino que normal) */
+}
+
+/* Botão de gerenciar perfis */
+.manage-profiles {
+    display: block; /* Ocupa bloco inteiro */
+    margin: 30px auto 0; /* Centraliza horizontalmente e espaço acima */
+    padding: 12px 24px; /* Espaçamento interno */
+    font-size: 1rem; /* Tamanho da fonte */
+    font-weight: 400; /* Peso da fonte */
+    border: 2px solid var(--border-color); /* Borda usando variável */
+    background-color: var(--bg-secondary); /* Fundo usando variável */
+    color: var(--text-primary); /* Cor do texto usando variável */
+    border-radius: 6px; /* Cantos arredondados */
+    cursor: pointer; /* Cursor de apontador */
+    transition: all 0.3s ease; /* Transição suave */
+    text-align: center; /* Centraliza o texto */
+}
+
+.manage-profiles:hover {
+    background-color: var(--bg-primary); /* Inverte a cor ao passar o mouse */
+    border-color: var(--text-primary); /* Borda com cor do texto */
+    transform: scale(1.05); /* Aumenta ligeiramente */
+}
+
+.manage-profiles:active {
+    transform: scale(0.95); /* Diminui ao clicar */
+}
+
+/* Botão de alternância de tema */
+.theme-toggle {
+    position: fixed; /* Posição fixa na tela */
+    top: 20px; /* Espaço do topo */
+    right: 20px; /* Espaço da direita */
+    padding: 10px 16px; /* Espaçamento interno */
+    font-size: 0.95rem; /* Tamanho da fonte */
+    font-weight: 500; /* Peso da fonte */
+    border: 2px solid var(--border-color); /* Borda usando variável */
+    background-color: var(--bg-secondary); /* Fundo usando variável */
+    color: var(--text-primary); /* Cor do texto usando variável */
+    border-radius: 6px; /* Cantos arredondados */
+    cursor: pointer; /* Cursor de apontador */
+    transition: all 0.3s ease; /* Transição suave */
+    z-index: 1000; /* Fica acima de outros elementos */
+}
+
+.theme-toggle:hover {
+    background-color: var(--bg-primary); /* Inverte a cor ao passar o mouse */
+    border-color: var(--text-primary); /* Borda com cor do texto */
+    transform: scale(1.05); /* Aumenta ligeiramente */
+}
+
+.theme-toggle:active {
+    transform: scale(0.95); /* Diminui ao clicar */
+}
+
+/* Responsividade para dispositivos menores */
+@media (max-width: 1024px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .profiles {
+        gap: 24px;
+    }
+
+    img {
+        width: 130px;
+        height: 130px;
+    }
+
+    figcaption {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 20px 0;
+    }
+
+    header {
+        margin-bottom: 35px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .profiles {
+        gap: 18px;
+    }
+
+    img {
+        width: 115px;
+        height: 115px;
+    }
+
+    figcaption {
+        font-size: 1rem;
+    }
+
+    .manage-profiles {
+        margin: 25px auto 0;
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .theme-toggle {
+        top: 15px;
+        right: 15px;
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        justify-content: flex-start;
+        padding: 20px 10px;
+        min-height: 100vh;
+    }
+
+    header {
+        margin-bottom: 25px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .profiles {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .profile {
+        width: 45%;
+    }
+
+    img {
+        width: 100px;
+        height: 100px;
+    }
+
+    figcaption {
+        font-size: 0.95rem;
+    }
+    .manage-profiles {
+        margin: 20px auto 0;
+        padding: 8px 16px;
+        font-size: 0.8rem;
+    }
+    .theme-toggle {
+        top: 10px;
+        right: 10px;
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+}
